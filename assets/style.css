@@ -1,0 +1,359 @@
+/* ==========================================================
+   R1MC MIS - Car Pass Management System
+   Theme matched to the R1MC MIS ID System (navy blue)
+   ========================================================== */
+
+:root {
+  --navy: #12276b;
+  --navy-dark: #0b1a4d;
+  --navy-light: #1c3591;
+  --accent-blue: #2f6fed;
+  --accent-blue-dark: #1f56c9;
+  --header-blue: #eaf1ff;
+  --border-gray: #dfe3ea;
+  --text-dark: #1b2338;
+  --text-muted: #5f6b85;
+  --row-hover: #eef4ff;
+  --black-bar: #1b1f2a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--text-dark);
+  font-size: 13px;
+  background-color: #dfe6f3;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.88), rgba(230,236,247,0.92)),
+    url('images/hospital-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Top header (navy, mirrors the ID System header) ---------- */
+.title-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(90deg, var(--navy-dark), var(--navy) 60%, var(--navy-light));
+  padding: 14px 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.title-bar .logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.title-bar .logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.title-bar .title-text h1 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+.title-bar .title-text span {
+  font-size: 12px;
+  color: #cfd9f7;
+}
+
+/* ---------- Sub toolbar (page title + actions) ---------- */
+.toolbar {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(3px);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.toolbar .toolbar-title {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.2px;
+}
+
+.toolbar .toolbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-blue-dark); }
+
+.btn-outline {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--navy-light);
+}
+.btn-outline:hover { background: var(--header-blue); }
+
+.btn-edit {
+  background: #fef7e0;
+  color: #a66a00;
+}
+.btn-edit:hover { background: #fdecc4; }
+
+.btn-delete {
+  background: #fce8e6;
+  color: #c5221f;
+}
+.btn-delete:hover { background: #fad2cf; }
+
+.btn-save {
+  background: var(--accent-blue);
+  color: #fff;
+}
+.btn-save:hover { background: var(--accent-blue-dark); }
+
+.btn-cancel {
+  background: #f1f3f4;
+  color: var(--text-dark);
+}
+.btn-cancel:hover { background: #e4e6e7; }
+
+/* ---------- Filter / search bar (blue, mirrors "Search Employee") ---------- */
+.filter-bar {
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-blue-dark));
+  padding: 14px 24px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 16px 24px 0;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.filter-bar input[type="text"],
+.filter-bar select {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  background: #fff;
+}
+
+.filter-bar input[type="text"] {
+  min-width: 240px;
+}
+
+.filter-bar .stat {
+  margin-left: auto;
+  color: #fff;
+  font-size: 12.5px;
+}
+
+.filter-bar .stat b {
+  color: #fff;
+}
+
+/* ---------- Sheet / table container ---------- */
+.section-bar {
+  margin: 16px 24px 0;
+  background: var(--black-bar);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.section-bar .count {
+  font-weight: 400;
+  color: #cfd6e6;
+}
+
+.sheet-wrap {
+  margin: 0 24px 40px;
+  background: rgba(255,255,255,0.97);
+  border: 1px solid var(--border-gray);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  overflow: auto;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+table.sheet {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 1100px;
+}
+
+table.sheet thead th {
+  background: var(--header-blue);
+  color: var(--navy);
+  text-align: left;
+  font-weight: 700;
+  padding: 10px 12px;
+  border: 1px solid var(--border-gray);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+table.sheet thead th a {
+  color: inherit;
+  text-decoration: none;
+}
+table.sheet thead th a:hover { color: var(--accent-blue-dark); }
+
+table.sheet tbody td {
+  padding: 8px 12px;
+  border: 1px solid var(--border-gray);
+  white-space: nowrap;
+}
+
+table.sheet tbody tr:nth-child(even) { background: #f7f9fd; }
+table.sheet tbody tr:hover { background: var(--row-hover); }
+
+table.sheet tbody td.actions {
+  white-space: nowrap;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  background: #e8f0fe;
+  color: #1967d2;
+}
+
+.control-cell {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.empty-row td {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 30px;
+}
+
+/* ---------- Forms (add / edit) ---------- */
+.form-card {
+  max-width: 640px;
+  margin: 24px auto;
+  background: rgba(255,255,255,0.97);
+  border: 1px solid var(--border-gray);
+  border-radius: 6px;
+  padding: 26px 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.form-card h2 {
+  margin-top: 0;
+  font-size: 17px;
+  color: var(--navy);
+  border-bottom: 2px solid var(--accent-blue);
+  padding-bottom: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+
+.form-grid .full { grid-column: 1 / -1; }
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-gray);
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(47,111,237,0.15);
+}
+
+.form-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.alert {
+  margin: 14px 24px 0;
+  padding: 10px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.alert-success { background: #e6f4ea; color: #137333; border: 1px solid #b7e1c1; }
+.alert-error { background: #fce8e6; color: #c5221f; border: 1px solid #f4c7c3; }
+
+.confirm-card {
+  max-width: 480px;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.97);
+  border: 1px solid var(--border-gray);
+  border-radius: 6px;
+  padding: 26px 30px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
